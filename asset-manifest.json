@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/To-Do-App/static/css/main.5e7c8ffb.css",
+    "main.js": "/To-Do-App/static/js/main.b2421a3e.js",
+    "index.html": "/To-Do-App/index.html",
+    "main.5e7c8ffb.css.map": "/To-Do-App/static/css/main.5e7c8ffb.css.map",
+    "main.b2421a3e.js.map": "/To-Do-App/static/js/main.b2421a3e.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.5e7c8ffb.css",
+    "static/js/main.b2421a3e.js"
+  ]
+}
