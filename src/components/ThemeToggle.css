@@ -1,0 +1,94 @@
+/* ThemeToggle Component - Premium World-Class Styles */
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Premium toggle track with glassmorphism */
+.toggle-track {
+  position: relative;
+  width: 72px;
+  height: 36px;
+  background: var(--bg-secondary);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid var(--border-color);
+  border-radius: 18px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-md), inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.toggle-track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--text-primary);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.theme-toggle:hover .toggle-track {
+  box-shadow: var(--shadow-lg), 0 0 0 4px var(--accent-glow);
+  border-color: transparent;
+}
+
+/* Premium toggle thumb with glow effect */
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--text-primary);
+  border-radius: 50%;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  font-size: 1rem;
+  box-shadow: 0 4px 8px var(--accent-glow), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+  z-index: 1;
+}
+
+/* Light mode position */
+.toggle-thumb.light {
+  left: 3px;
+  transform: rotate(0deg);
+}
+
+/* Dark mode position */
+.toggle-thumb.dark {
+  left: calc(100% - 31px);
+  transform: rotate(360deg);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .toggle-track {
+    width: 56px;
+    height: 28px;
+  }
+
+  .toggle-thumb {
+    width: 20px;
+    height: 20px;
+    font-size: 0.8rem;
+  }
+
+  .toggle-thumb.dark {
+    left: calc(100% - 22px);
+  }
+}

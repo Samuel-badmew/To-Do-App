@@ -1,0 +1,330 @@
+/* TaskItem Component - Premium World-Class Styles */
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: move;
+  animation: slideInScale 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.task-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.task-item:hover {
+  transform: translateX(8px) scale(1.01);
+  box-shadow: var(--shadow-xl);
+  border-color: transparent;
+}
+
+.task-item:hover::before {
+  transform: scaleY(1);
+}
+
+/* Completed task with premium styling */
+.task-item.completed {
+  opacity: 0.65;
+  background: var(--bg-hover);
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.task-item.completed::before {
+  background: var(--text-secondary);
+}
+
+/* Dragging state with advanced effects */
+.task-item.dragging {
+  opacity: 0.7;
+  transform: scale(0.95) rotate(2deg);
+  box-shadow: var(--shadow-xl);
+  cursor: grabbing;
+}
+
+/* Staggered animation for multiple items */
+.task-item:nth-child(1) { animation-delay: 0.05s; }
+.task-item:nth-child(2) { animation-delay: 0.1s; }
+.task-item:nth-child(3) { animation-delay: 0.15s; }
+.task-item:nth-child(4) { animation-delay: 0.2s; }
+.task-item:nth-child(5) { animation-delay: 0.25s; }
+.task-item:nth-child(n+6) { animation-delay: 0.3s; }
+
+/* Premium drag handle */
+.drag-handle {
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  cursor: grab;
+  user-select: none;
+  opacity: 0.2;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 4px;
+}
+
+.task-item:hover .drag-handle {
+  opacity: 0.8;
+  transform: scale(1.2);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Premium custom checkbox */
+.checkbox-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.task-checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkbox-label {
+  position: relative;
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.checkbox-label:hover {
+  border-color: var(--text-primary);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.task-checkbox:checked + .checkbox-label {
+  background: var(--text-primary);
+  border-color: transparent;
+  box-shadow: 0 4px 12px var(--accent-glow);
+  transform: scale(1.05);
+}
+
+/* Premium checkmark with animation */
+.checkbox-label::after {
+  content: '';
+  position: absolute;
+  display: none;
+  left: 9px;
+  top: 4px;
+  width: 7px;
+  height: 14px;
+  border: solid var(--bg-primary);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.task-checkbox:checked + .checkbox-label::after {
+  display: block;
+  animation: checkmarkPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes checkmarkPop {
+  0% {
+    transform: rotate(45deg) scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: rotate(45deg) scale(1.2);
+  }
+  100% {
+    transform: rotate(45deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Premium task content */
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-text {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  word-break: break-word;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Premium priority badge with glow */
+.priority-badge {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.priority-badge::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.priority-badge:hover::before {
+  width: 200px;
+  height: 200px;
+}
+
+.priority-badge:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.priority-badge:active {
+  transform: scale(0.95);
+}
+
+/* Premium delete button */
+.delete-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  position: relative;
+}
+
+.task-item:hover .delete-button {
+  opacity: 1;
+}
+
+.delete-button:hover {
+  background: var(--danger);
+  color: white;
+  transform: scale(1.15) rotate(90deg);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+.delete-button:active {
+  transform: scale(0.95) rotate(90deg);
+}
+
+.delete-icon {
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+/* Advanced slide-in animation with scale */
+@keyframes slideInScale {
+  from {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .task-item {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .drag-handle {
+    font-size: 1rem;
+  }
+
+  .checkbox-label {
+    width: 20px;
+    height: 20px;
+  }
+
+  .checkbox-label::after {
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+  }
+
+  .task-text {
+    font-size: 0.95rem;
+  }
+
+  .priority-badge {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+
+  .delete-button {
+    opacity: 1;
+    width: 28px;
+    height: 28px;
+  }
+
+  .delete-icon {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-item {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .task-text {
+    font-size: 0.9rem;
+  }
+}
