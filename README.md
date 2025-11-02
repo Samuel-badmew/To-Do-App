@@ -238,6 +238,40 @@ This project is open source and available under the MIT License.
 - Check if CSS files are loading in browser dev tools
 - Try hard refresh: Ctrl+Shift+R (Windows/Linux) or Cmd+Shift+R (Mac)
 
+## 🚀 Deployment to GitHub Pages
+
+This app is deployed and live at:
+**🌐 https://samuel-badmew.github.io/To-Do-App/**
+
+### Quick Deploy
+
+```bash
+# Install gh-pages (first time only)
+npm install --save-dev gh-pages
+
+# Deploy to GitHub Pages
+npm run deploy
+```
+
+### Automated Deploy Scripts
+
+**Windows PowerShell:**
+```powershell
+.\deploy.ps1
+```
+
+**Git Bash / Linux / Mac:**
+```bash
+chmod +x deploy.sh
+./deploy.sh
+```
+
+### Detailed Instructions
+
+For complete deployment guide, troubleshooting, and common mistakes:
+- **Quick Start:** See `QUICK-START.md`
+- **Full Guide:** See `DEPLOYMENT-GUIDE.md`
+
 ## 📞 Support
 
 If you encounter any issues or have questions, please open an issue on the project repository.
@@ -245,4 +279,3 @@ If you encounter any issues or have questions, please open an issue on the proje
 ---
 
 **Built with ❤️ using React**
-# To-Do-App
